@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Creator Deal AI — Full Page Prototype</title>
+
+<style>
+:root{
+  --bg:#07111d;
+  --bg2:#0d1828;
+  --card:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.12);
+  --text:#f8fafc;
+  --muted:#a7b4c8;
+  --accent:#10b981;
+  --accent2:#06b6d4;
+  --shadow:0 20px 60px rgba(0,0,0,.35);
+  --radius:26px;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  min-height:100%;
+}
+
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(16,185,129,.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(6,182,212,.18), transparent 28%),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  background-attachment: fixed;
+  padding:18px;
+}
+
+.page{
+  max-width:1280px;
+  margin:0 auto;
+}
+
+/* NAV */
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  padding:16px 18px;
+  border-radius:22px;
+  background:var(--card);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+}
+
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.logo{
+  width:46px;
+  height:46px;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+
+.brand h1{
+  font-size:1rem;
+}
+
+.brand p{
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.badge{
+  padding:10px 14px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.05);
+  color:var(--muted);
+  font-size:.82rem;
+}
+
+/* GRID */
+
+.layout{
+  display:grid;
+  grid-template-columns: 1.3fr .9fr;
+  gap:18px;
+}
+
+.stack{
+  display:grid;
+  gap:18px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+
+/* HERO */
+
+.hero{
+  padding:28px;
+}
+
+.hero h2{
+  font-size:2.25rem;
+  line-height:1.08;
+  margin-bottom:12px;
+}
+
+.hero p{
+  color:var(--muted);
+  max-width:700px;
+  line-height:1.55;
+  margin-bottom:20px;
+}
+
+.row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+input{
+  flex:1;
+  min-width:220px;
+  padding:14px 16px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  outline:none;
+}
+
+input::placeholder{
+  color:#7f90a8;
+}
+
+button{
+  border:none;
+  padding:14px 18px;
+  border-radius:16px;
+  font-weight:700;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+
+button:hover{
+  transform:translateY(-1px);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+
+.stat{
+  padding:16px;
+  border-radius:18px;
+  background:rgba(255,255,255,.04);
+}
+
+.label{
+  display:block;
+  color:var(--muted);
+  font-size:.82rem;
+  margin-bottom:8px;
+}
+
+.value{
+  font-size:1.15rem;
+  font-weight:700;
+}
+
+/* COMMON */
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.header h3{
+  font-size:1rem;
+}
+
+.small{
+  color:var(--muted);
+  font-size:.86rem;
+}
+
+.tags{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.tag{
+  padding:10px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  font-size:.88rem;
+}
+
+.pitch{
+  min-height:220px;
+  border-radius:18px;
+  padding:18px;
+  background:rgba(255,255,255,.04);
+  line-height:1.65;
+  white-space:pre-line;
+  color:#ecfeff;
+}
+
+.list{
+  display:grid;
+  gap:12px;
+}
+
+.item{
+  padding:14px;
+  border-radius:18px;
+  background:rgba(255,255,255,.04);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+}
+
+.progress{
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.06);
+  overflow:hidden;
+  margin:14px 0 10px;
+}
+
+.progress span{
+  display:block;
+  width:82%;
+  height:100%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+
+/* FULL BOTTOM SECTION FIXED */
+
+.bottom-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:18px;
+  margin-top:18px;
+}
+
+footer{
+  margin-top:20px;
+  padding:20px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* MOBILE */
+
+@media (max-width:980px){
+  .layout{
+    grid-template-columns:1fr;
+  }
+
+  .bottom-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:640px){
+  .hero h2{
+    font-size:1.7rem;
+  }
+
+  .stats{
+    grid-template-columns:1fr;
+  }
+
+  .nav{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .row{
+    flex-direction:column;
+  }
+
+  button,input{
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <h1>Creator Deal AI</h1>
+        <p>Modern creator monetization platform</p>
+      </div>
+    </div>
+
+    <div class="badge">2026 Glass UI</div>
+  </nav>
+
+  <main class="layout">
+
+    <!-- LEFT -->
+    <section class="stack">
+
+      <div class="card hero">
+        <h2>Get brand deals with AI.</h2>
+        <p>
+          Analyze your creator profile, estimate your rates, discover relevant
+          brand categories, and generate outreach instantly.
+        </p>
+
+        <div class="row">
+          <input id="handle" placeholder="@creatorhandle" />
+          <button onclick="analyze()">Analyze Profile</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="label">Estimated Rate</span>
+            <div id="rate" class="value">$—</div>
+          </div>
+
+          <div class="stat">
+            <span class="label">Brand Readiness</span>
+            <div id="ready" class="value">—</div>
+          </div>
+
+          <div class="stat">
+            <span class="label">Best Format</span>
+            <div id="format" class="value">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header">
+          <h3>Recommended Brand Categories</h3>
+          <span class="small">AI Matches</span>
+        </div>
+
+        <div id="tags" class="tags">
+          <div class="tag">Waiting for analysis</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header">
+          <h3>AI Pitch Generator</h3>
+          <button onclick="generatePitch()">Generate</button>
+        </div>
+
+        <div id="pitch" class="pitch">
+Run profile analysis first.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT -->
+    <section class="stack">
+
+      <div class="card">
+        <div class="header">
+          <h3>Creator Snapshot</h3>
+          <span class="small">Live Data</span>
+        </div>
+
+        <div class="list">
+          <div class="item"><span>Niche</span><strong id="niche">—</strong></div>
+          <div class="item"><span>Audience</span><strong id="audience">—</strong></div>
+          <div class="item"><span>Tone</span><strong id="tone">—</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header">
+          <h3>Monetization Score</h3>
+          <span class="small">Out of 100</span>
+        </div>
+
+        <div style="font-size:2.2rem;font-weight:800;">82</div>
+        <div class="progress"><span></span></div>
+        <div class="small">Strong potential. Improve consistency for higher rates.</div>
+      </div>
+
+      <div class="card">
+        <div class="header">
+          <h3>Next Actions</h3>
+        </div>
+
+        <div class="list">
+          <div class="item"><span>Post 3 reels this week</span><strong>+12%</strong></div>
+          <div class="item"><span>Pitch 10 brands</span><strong>+18%</strong></div>
+          <div class="item"><span>Refresh profile bio</span><strong>+6%</strong></div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FULLY VISIBLE BOTTOM CONTENT -->
+  <section class="bottom-grid">
+
+    <div class="card">
+      <div class="header">
+        <h3>Campaign Pipeline</h3>
+      </div>
+
+      <div class="list">
+        <div class="item"><span>New Leads</span><strong>12</strong></div>
+        <div class="item"><span>Replies</span><strong>4</strong></div>
+        <div class="item"><span>Negotiating</span><strong>2</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="header">
+        <h3>Monthly Goal</h3>
+      </div>
+
+      <div style="font-size:2rem;font-weight:800;">$3,000</div>
+      <div class="progress"><span style="width:54%"></span></div>
+      <div class="small">54% to target this month</div>
+    </div>
+
+    <div class="card">
+      <div class="header">
+        <h3>Quick Wins</h3>
+      </div>
+
+      <div class="list">
+        <div class="item"><span>UGC Packages</span><strong>Hot</strong></div>
+        <div class="item"><span>Affiliate Deals</span><strong>Easy</strong></div>
+        <div class="item"><span>Wellness Brands</span><strong>Fit</strong></div>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    Full-page prototype • No washed out bottom section • Mobile optimized
+  </footer>
+
+</div>
+
+<script>
+function analyze(){
+  const handle = document.getElementById("handle").value || "@creator";
+
+  document.getElementById("rate").textContent="$200 - $550";
+  document.getElementById("ready").textContent="Strong";
+  document.getElementById("format").textContent="Reels";
+
+  document.getElementById("niche").textContent="Lifestyle";
+  document.getElementById("audience").textContent="Engaged";
+  document.getElementById("tone").textContent="Authentic";
+
+  document.getElementById("tags").innerHTML = `
+    <div class="tag">Skincare</div>
+    <div class="tag">Fitness</div>
+    <div class="tag">Travel</div>
+    <div class="tag">Tech</div>
+    <div class="tag">Wellness</div>
+    <div class="tag">Home Decor</div>
+  `;
+
+  document.getElementById("pitch").textContent =
+`Hi Brand Team,
+
+I'm ${handle}, a creator with an engaged audience in the lifestyle space.
+
+I'd love to collaborate on a campaign that feels authentic and drives real engagement.
+
+I create modern short-form content, product showcases, and story-led promotions.
+
+Would love to discuss ideas.
+
+Best,
+${handle}`;
+}
+
+function generatePitch(){
+  analyze();
+}
+</script>
+
+</body>
+</html>
